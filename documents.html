@@ -87,59 +87,20 @@ nav a[href="consultation.html"]:hover,nav a[href="consultation.html"][aria-curre
 <nav aria-label="Main navigation"><ul><li><a href="index.html#office">The office</a></li><li><a href="index.html#prepare">First conversation</a></li><li><a href="index.html#questions">FAQs</a></li><li><a href="consultation.html">Request a Consultation</a></li><li><a href="pay.html">Make a Payment</a></li><li><a href="documents.html" aria-current="page">Upload Documents</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="meet.html">Join a Video Call</a></li></ul></nav>
 </div></header>
 <main id="main">
-<div class="demo-hero"><div class="wrap"><p class="eyebrow">Interactive demo · Sample data only</p><h1>Upload Documents</h1><p>Try the document submission flow using the sample files below.</p></div></div>
+<div class="demo-hero"><div class="wrap"><h1>Upload Documents</h1><p>Send documents requested by our office.</p></div></div>
 <div class="wrap demo-grid">
-<div class="panel"><h2>Try it out</h2>
-<form autocomplete="off">
-<label class="field">Client name<input name="client" value="Jordan Sample" required></label>
-<label class="field">Case number<input name="case" value="DEMO-1042" required></label>
-<fieldset><legend>Select sample documents</legend>
-<label class="sample"><input type="checkbox" name="file" value="Sample notice.pdf"> Sample notice.pdf</label>
-<label class="sample"><input type="checkbox" name="file" value="Sample records.pdf"> Sample records.pdf</label>
-<label class="sample"><input type="checkbox" name="file" value="Sample photo.jpg"> Sample photo.jpg</label>
-</fieldset>
-<p>Live document uploads would require a separate, signed-in portal.</p>
-<button class="cta" type="submit">Simulate upload</button>
-<button type="reset">Reset demo</button>
-</form></div>
-<div class="panel"><h2>Emily’s preview</h2><p id="message" role="status">Try the form to see an example.</p><pre id="preview" hidden></pre></div>
+<section class="panel" aria-labelledby="submit-heading">
+<h2 id="submit-heading">Submit your files</h2>
+<p>Have your case number handy if you know it. Sign in to Google to submit up to five files, with a limit of 10 MB per file.</p>
+<a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdpLrYuWS3XtcoD3KjPNXNJomhXlePCz_g8QV5N_ggU7cB9DA/viewform">Open document upload</a>
+</section>
+<section class="panel" aria-labelledby="privacy-heading">
+<h2 id="privacy-heading">Your privacy</h2>
+<p>We take precautions to safeguard the documents you send us and restrict access to authorized office staff.</p>
+<p>If you prefer not to upload your documents, you may bring them to our office or scan them and email them to <a href="mailto:documents@winlawdawson.com">documents@winlawdawson.com</a>. For office details, see <a href="contact.html">Contact Us</a>.</p>
+</section>
 </div>
 </main>
-<footer><div class="wrap"><p><strong>Jeffrey L Cox · Attorney at Law</strong></p><p>Website demo for review. Entries stay on this page.</p></div></footer>
-<script>function buildPreview(values) {
-  const files = values.getAll('file');
-  if (!files.length) {
-    message.textContent = 'Select at least one sample document.';
-    preview.hidden = true;
-    return;
-  }
-  return {
-    status: 'Sample upload complete. No documents were sent.',
-    lines: ['Subject: New documents (demo)', 'Client: ' + values.get('client'),
-      'Case: ' + values.get('case'), '', 'Sample documents:', ...files,
-      '', 'Next step: Review the files in the secure portal.']
-  };
-}</script>
-<script>
-const form = document.querySelector('form');
-const message = document.querySelector('#message');
-const preview = document.querySelector('#preview');
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = new FormData(form);
-  const details = buildPreview(values);
-  if (!details) return;
-  message.textContent = details.status;
-  preview.textContent = details.lines.join('\n');
-  preview.hidden = false;
-});
-form.addEventListener('reset', () => {
-  message.textContent = 'Try the form to see an example.';
-  preview.hidden = true;
-});
-</script>
+<footer><div class="wrap"><p><strong>Jeffrey L Cox · Attorney at Law</strong></p></div></footer>
 </body>
 </html>
-
-
-
