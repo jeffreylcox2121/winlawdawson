@@ -87,65 +87,22 @@ nav a[href="consultation.html"]:hover,nav a[href="consultation.html"][aria-curre
 <nav aria-label="Main navigation"><ul><li><a href="index.html#office">The office</a></li><li><a href="index.html#prepare">First conversation</a></li><li><a href="index.html#questions">FAQs</a></li><li><a href="consultation.html">Request a Consultation</a></li><li><a href="pay.html">Make a Payment</a></li><li><a href="documents.html">Upload Documents</a></li><li><a href="contact.html" aria-current="page">Contact Us</a></li><li><a href="meet.html">Join a Video Call</a></li></ul></nav>
 </div></header>
 <main id="main">
-<div class="demo-hero"><div class="wrap"><p class="eyebrow">Interactive demo · Sample data only</p><h1>Contact Us</h1><p>Contact the Dawsonville office or try the sample message form.</p></div></div>
+<div class="demo-hero"><div class="wrap"><h1>Contact Us</h1><p>Call the office or send us a message.</p></div></div>
 <div class="wrap demo-grid">
-<div class="panel"><h2>Send a message</h2>
-<p>Try the form with sample information. For appointments, see <a href="consultation.html">Request a Consultation</a>.</p>
-<form autocomplete="off">
-<label class="field">Name<input name="name" value="Jordan Sample" required maxlength="100"></label>
-<label class="field">Email<input name="email" type="email" value="jordan@example.com" required maxlength="254"></label>
-<label class="field">Phone (optional)<input name="phone" type="tel" maxlength="30"></label>
-<label class="field">Message<textarea name="note" rows="4" required maxlength="1000">Could you tell me how to reach the office?</textarea></label>
-<label class="sample"><input type="checkbox" name="mailingList" value="yes"> Send me occasional email updates from the law office.</label><button class="cta" type="submit">Preview message</button>
-<button type="reset">Reset demo</button>
-</form></div>
-<div class="panel">
-<h2>Office details</h2>
-<dl>
-<dt>Phone</dt><dd><a href="tel:+17062651812">(706) 265-1812</a></dd>
-<dt>Email</dt><dd><a href="mailto:jeffreylcox@winlawdawson.com">jeffreylcox@winlawdawson.com</a></dd>
-<dt>Office address</dt><dd>8 Raymond Parks St, Suite 200<br>Dawsonville, GA 30534</dd>
-</dl>
-<h2>Emily’s preview</h2><p id="message" role="status">Try the form to see an example.</p><pre id="preview" hidden></pre></div>
+<section class="panel" aria-labelledby="message-heading">
+<h2 id="message-heading">Send a message</h2>
+<p>Use the contact form for general inquiries. For appointments, see <a href="consultation.html">Request a Consultation</a>.</p>
+<p>For urgent matters or an upcoming deadline, please call the office. Leave confidential case details out of the form.</p>
+<a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScf67L57xks9NDcdqfwYuW15Hzc0eIb0KywTQ52iXRz6_rKHQ/viewform">Open contact form</a>
+</section>
+<section class="panel" aria-labelledby="office-heading">
+<h2 id="office-heading">Office details</h2>
+<p><strong>Phone</strong><br><a href="tel:+17062651812">(706) 265-1812</a></p>
+<p><strong>Email</strong><br><a href="mailto:jeffreylcox@winlawdawson.com">jeffreylcox@winlawdawson.com</a></p>
+<p><strong>Office address</strong><br>8 Raymond Parks St, Suite 200<br>Dawsonville, GA 30534</p>
+</section>
 </div>
 </main>
-<footer><div class="wrap"><p><strong>Jeffrey L Cox · Attorney at Law</strong></p><p>Website demo for review. Entries stay on this page.</p></div></footer>
-<script>
-function buildPreview(values) {
-  const lines = ['Subject: Website inquiry (demo)', 'Name: ' + values.get('name'),
-    'Email: ' + values.get('email')];
-  const phone = values.get('phone').trim();
-  if (phone) lines.push('Phone: ' + phone);
-  const mailingList = values.get('mailingList') === 'yes' ? 'Opted in' : 'No opt-in';
-  lines.push('Mailing list: ' + mailingList, '', values.get('note').trim());
-  return {status: 'Message preview ready. No message was sent.', lines};
-}
-</script>
-<script>
-const form = document.querySelector('form');
-const message = document.querySelector('#message');
-const preview = document.querySelector('#preview');
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = new FormData(form);
-  const details = buildPreview(values);
-  if (!details) return;
-  message.textContent = details.status;
-  preview.textContent = details.lines.join('\n');
-  preview.hidden = false;
-});
-form.addEventListener('reset', () => {
-  message.textContent = 'Try the form to see an example.';
-  preview.hidden = true;
-});
-</script>
+<footer><div class="wrap"><p><strong>Jeffrey L Cox · Attorney at Law</strong></p></div></footer>
 </body>
 </html>
-
-
-
-
-
-
-
-
