@@ -137,6 +137,15 @@ nav a[href="consultation.html"]:hover,nav a[href="consultation.html"][aria-curre
 }
 .hero-details h2 {font-size:1.45rem;letter-spacing:0}
 .hero .hero-details p:not(.eyebrow) {font-size:.88rem;margin:.35rem 0 0}
+.service-map{width:min(100%,17rem);margin:.7rem 0 0}
+.service-map-image{position:relative;display:block;aspect-ratio:1400 / 1520;overflow:hidden;background:#fff;border:1px solid #d6cfc0;border-radius:.4rem}
+.service-map-image img{position:absolute;top:-23.7%;left:-67.86%;display:block;width:273.29%;max-width:none;height:auto;clip-path:polygon(0 0,43.1% 0,43.1% 22.4%,52.8% 27.1%,55% 0,100% 0,100% 100%,0 100%)}
+.service-map figcaption{display:grid;gap:.15rem;margin-top:.45rem;font-size:.8rem}
+.service-map-key{display:flex;align-items:center;gap:.45rem}
+.service-map-key::before{content:"";width:.8rem;height:.8rem;border:1px solid #abb4aa;border-radius:.1rem;background:white}
+.service-map-key.primary::before{background:#a8dcb6}
+.service-map-credit{margin-top:.15rem;color:#e5e8df}
+@media(max-width:560px){.hero-details{grid-template-columns:1fr}}
 @media(max-width:700px) {
   .hero .wrap {grid-template-columns:minmax(0,1fr);width:calc(100% - 3.5rem)}
   .hero::before {background:#102e29d9}
@@ -155,8 +164,23 @@ nav a[href="consultation.html"]:hover,nav a[href="consultation.html"][aria-curre
 <div class="hero-copy"><p class="eyebrow">Attorney at Law</p><h1 id="title">Jeffrey L Cox</h1><p>Have a legal question? Start by organizing what happened, what matters to you, and what you want to ask.</p><a class="cta" href="consultation.html">Request a consultation</a></div>
 <!-- Photo by Sora Shimazaki, Pexels #5668882 --><figure class="hero-photo portrait-slot"><img src="https://images.pexels.com/photos/5668882/pexels-photo-5668882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Scales of justice and a gavel on a wooden table" fetchpriority="high"><figcaption>Portrait placeholder</figcaption></figure>
 <div class="hero-details" aria-label="Reserved space for office information">
-<div><h2>Specialties</h2><p>Details to come</p></div>
-<div><h2>Areas served</h2><p>Details to come</p></div>
+<div id="specialties"><h2>Specialties</h2>
+<h3>Criminal Defense &amp; Civil Litigation</h3>
+<p>Jeffrey L. Cox represents clients in criminal and civil matters across North Georgia. He prepares cases with trial in mind and is ready to take them to court when that’s the right course for his client.</p>
+<p>Jeff listens to what matters most to each client, explains their options plainly, and respects their decisions about how to proceed. Whether he’s negotiating a resolution or presenting a case in court, he brings the same focus to the work: protecting his client’s interests and pursuing the strongest outcome the facts and circumstances allow.</p>
+</div>
+<div id="areas-served"><h2>Areas served</h2>
+<figure class="service-map">
+  <div class="service-map-image">
+    <img src="north-georgia-service-area.png" width="6900" height="4790" alt="Georgia county map with the primary North Georgia service area highlighted in green" loading="lazy" decoding="async">
+  </div>
+  <figcaption>
+    <span class="service-map-key primary">Primary service area</span>
+    <span class="service-map-key">Extended service area</span>
+    <span class="service-map-credit">Created with MapChart.net</span>
+  </figcaption>
+</figure>
+</div>
 </div></div></section>
 <section id="office" class="wrap intro"><h2>The law office</h2><p>This is the website of Jeffrey L Cox, Attorney at Law. For the office phone number and contact form, visit <a href="contact.html">Contact Us</a>.</p></section>
 <section id="prepare" class="prep"><div class="wrap"><div class="prep-heading"><h2>Before you speak with a lawyer</h2><!-- Pexels #8731041 --><img src="https://images.pexels.com/photos/8731041/pexels-photo-8731041.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=750" alt="A law book held beside scales of justice" loading="lazy"></div>
