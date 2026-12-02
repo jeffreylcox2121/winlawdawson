@@ -87,49 +87,16 @@ nav a[href="consultation.html"]:hover,nav a[href="consultation.html"][aria-curre
 <nav aria-label="Main navigation"><ul><li><a href="index.html#office">The office</a></li><li><a href="index.html#prepare">First conversation</a></li><li><a href="index.html#questions">FAQs</a></li><li><a href="consultation.html">Request a Consultation</a></li><li><a href="pay.html" aria-current="page">Make a Payment</a></li><li><a href="documents.html">Upload Documents</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="meet.html">Join a Video Call</a></li></ul></nav>
 </div></header>
 <main id="main">
-<div class="demo-hero"><div class="wrap"><p class="eyebrow">Interactive demo · Sample data only</p><h1>Make a Payment</h1><p>See how a client could make a payment and how Emily would match it to a case.</p></div></div>
-<div class="wrap demo-grid">
-<div class="panel"><h2>Try it out</h2>
-<form autocomplete="off">
-<label class="field">Client name<input name="client" value="Jordan Sample" required></label>
-<label class="field">Case number<input name="case" value="DEMO-1042" required></label>
-<label class="field">Payment amount (USD)<input name="amount" type="number" value="250.00" min="0.01" step="0.01" required></label>
-<p>Live payments would open a secure checkout. This demo simulates a successful payment.</p>
-<button class="cta" type="submit">Simulate payment</button>
-<button type="reset">Reset demo</button>
-</form></div>
-<div class="panel"><h2>Emily’s preview</h2><p id="message" role="status">Try the form to see an example.</p><pre id="preview" hidden></pre></div>
-</div>
+<div class="demo-hero"><div class="wrap"><h1>Make a Payment</h1></div></div>
+<div class="wrap" style="padding-block:2rem"><section class="panel" aria-labelledby="payment-status" style="border-top:5px solid #ad9567;background:#fffaf0">
+<h2 id="payment-status">Coming Soon</h2>
+<p>Online payments are currently unavailable. For help with a payment, call <a href="tel:+17062651812">(706) 265-1812</a>.</p>
+</section></div>
 </main>
 <footer><div class="wrap"><p><strong>Jeffrey L Cox · Attorney at Law</strong></p><p>Website demo for review. Entries stay on this page.</p></div></footer>
-<script>function buildPreview(values) {
-  const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-  return {
-    status: 'Sample payment completed. No charge was made.',
-    lines: ['Subject: Payment received (demo)', 'Client: ' + values.get('client'),
-      'Case: ' + values.get('case'), 'Amount to apply: ' + amount.format(values.get('amount'))]
-  };
-}</script>
-<script>
-const form = document.querySelector('form');
-const message = document.querySelector('#message');
-const preview = document.querySelector('#preview');
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = new FormData(form);
-  const details = buildPreview(values);
-  if (!details) return;
-  message.textContent = details.status;
-  preview.textContent = details.lines.join('\n');
-  preview.hidden = false;
-});
-form.addEventListener('reset', () => {
-  message.textContent = 'Try the form to see an example.';
-  preview.hidden = true;
-});
-</script>
+
+
 </body>
 </html>
-
 
 
